@@ -8,7 +8,7 @@
           "name": "Normal Fruit Delight Avilmilk",
           "icon": "icecream",
           "items": [
-            { "name": "Avilpro Base", "price": 60 },
+            { "name": "Avilpro Base", "price": 50 },
             { "name": "Avilpro Brand", "price": 60 },
             { "name": "Boost Avilmilk", "price": 80 },
             { "name": "Horlick Avilmilk", "price": 80 },
