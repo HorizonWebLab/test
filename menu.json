@@ -190,7 +190,7 @@
           "icon": "restaurant",
           "items": [
             { "name": "3 pcs Strips", "price": 169 },
-            { "name": "4 pcs Strips", "price": 269 },
+            { "name": "6 pcs Strips", "price": 269 },
             { "name": "9 pcs Strips", "price": 369 }
           ]
         },
