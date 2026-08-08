@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Warner &amp; Spencer</title>
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <!-- Google Fonts: Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;display=swap" rel="stylesheet"/>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Tailwind Config -->
+    <script src="tailwind-config.js"></script>
+    <!-- Custom CSS -->
+    <link href="style.css" rel="stylesheet"/>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased pt-[72px] relative min-h-screen overflow-x-hidden">
+
+<!-- Shared Component: TopAppBar -->
+<header class="bg-background/80 backdrop-blur-md dark:bg-on-background/80 fixed top-0 left-0 w-full z-40 flex justify-between items-center px-margin-mobile py-4 border-b border-primary-container/20 shadow-[0_4px_30px_rgba(198,242,39,0.05)]">
+    <button aria-label="Menu" class="text-on-background dark:text-background hover:bg-primary-container/20 rounded-full transition-colors flex items-center justify-center p-2" id="menu-btn">
+        <span class="material-symbols-outlined" data-icon="menu">menu</span>
+    </button>
+    <h1 class="font-headline-md text-headline-md font-bold tracking-widest text-on-background dark:text-background text-center flex-grow uppercase">
+        AVILPRO
+    </h1>
+    <button aria-label="Quote" class="bg-primary-container text-on-primary-container hover:scale-105 transition-transform flex items-center justify-center p-2 rounded-full shadow-md shadow-primary-container/30">
+        <span class="material-symbols-outlined" data-icon="format_quote">format_quote</span>
+    </button>
+</header>
+
+<!-- Navigation Drawer Component -->
+<nav aria-label="Sidebar" id="nav-drawer" class="fixed inset-y-0 left-0 z-[60] flex flex-col p-6 bg-surface-container-lowest full-height w-80 rounded-r-xl border-r border-outline-variant shadow-xl transform -translate-x-full transition-transform duration-300 ease-in-out">
+    <!-- Header -->
+    <div class="flex items-start justify-between mb-12">
+        <h1 class="font-headline-lg-mobile text-headline-lg-mobile font-extrabold text-on-surface leading-tight max-w-[200px]">
+            Warner &amp; Spencer
+        </h1>
+        <button aria-label="Close menu" id="close-drawer" class="p-2 -mr-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'wght' 300;">close</span>
+        </button>
+    </div>
+
+    <!-- Navigation Links -->
+    <div class="flex-1 overflow-y-auto">
+        <ul class="space-y-2">
+            <!-- Active Link: Menu -->
+            <li id="nav-menu-active">
+                <a href="#" onclick="event.preventDefault();" class="flex items-center gap-4 px-4 py-4 bg-primary-container text-on-primary-container rounded-lg font-bold font-body-lg text-body-lg border-l-4 border-on-background relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-gradient-to-r from-black/5 to-transparent pointer-events-none"></div>
+                    <span class="material-symbols-outlined relative z-10 text-on-background">restaurant_menu</span>
+                    <span class="relative z-10 text-on-background tracking-wide">Menu</span>
+                </a>
+            </li>
+            <!-- Inactive Link: Menu -->
+            <li id="nav-menu-inactive" class="hidden">
+                <a href="#" onclick="event.preventDefault(); switchPage('menu');" class="flex items-center gap-4 px-4 py-4 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors font-body-lg text-body-lg border border-transparent hover:border-outline-variant">
+                    <span class="material-symbols-outlined">restaurant_menu</span>
+                    <span>Menu</span>
+                </a>
+            </li>
+
+            <!-- Active Link: About -->
+            <li id="nav-about-active" class="hidden">
+                <a href="#" onclick="event.preventDefault();" class="flex items-center gap-4 px-4 py-4 bg-primary-container text-on-primary-container rounded-lg font-bold font-body-lg text-body-lg border-l-4 border-on-background relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-gradient-to-r from-black/5 to-transparent pointer-events-none"></div>
+                    <span class="material-symbols-outlined relative z-10 text-on-background">info</span>
+                    <span class="relative z-10 text-on-background tracking-wide">About</span>
+                </a>
+            </li>
+            <!-- Inactive Link: About -->
+            <li id="nav-about-inactive">
+                <a href="#" onclick="event.preventDefault(); switchPage('about');" class="flex items-center gap-4 px-4 py-4 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors font-body-lg text-body-lg border border-transparent hover:border-outline-variant">
+                    <span class="material-symbols-outlined">info</span>
+                    <span>About</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+
+</nav>
+
+<!-- Drawer Overlay -->
+<div class="fixed inset-0 bg-black/20 backdrop-blur-sm z-[50] hidden transition-opacity opacity-0" id="drawer-overlay"></div>
+
+<!-- ======================= -->
+<!-- MENU PAGE SECTION       -->
+<!-- ======================= -->
+<div id="page-menu" class="page-section">
+    <main class="max-w-container-max mx-auto px-margin-mobile md:px-gutter pb-section-gap">
+        <!-- Page Title & Logo -->
+        <div class="relative text-center mt-5 mb-8 flex flex-col items-center justify-center">
+            <!-- Decorative background blur -->
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-primary-container/40 blur-[80px] rounded-full pointer-events-none"></div>
+            <!-- Logo with animation -->
+            <div class="relative z-10 transition-transform duration-700 hover:scale-105">
+                <img src="img/LOGO.png" alt="Cavilpro Logo" class="h-64 md:h-80 object-contain drop-shadow-2xl" />
+            </div>
+        </div>
+        
+        <!-- Search & Filter -->
+        <div class="max-w-3xl mx-auto mb-20 relative z-50">
+            <div class="absolute inset-0 bg-gradient-to-r from-primary-container/20 via-transparent to-primary-container/20 blur-3xl -z-10 rounded-full"></div>
+            <div class="flex flex-col md:flex-row items-center gap-3 bg-surface-container-lowest/80 backdrop-blur-2xl p-3 rounded-[2rem] shadow-[0_8px_32px_rgba(0,0,0,0.06)] border border-white/60 transition-all duration-500 hover:shadow-[0_12px_40px_rgba(81,102,0,0.12)]">
+                <!-- Search Input -->
+                <div class="relative flex-grow w-full group">
+                    <span class="material-symbols-outlined absolute left-5 top-1/2 -translate-y-1/2 text-on-surface-variant/70 group-focus-within:text-primary text-[24px] transition-colors duration-300">search</span>
+                    <input type="text" id="menu-search" placeholder="Search for your perfect blend..." class="w-full bg-transparent border-transparent focus:ring-2 focus:ring-primary/50 focus:outline-none py-3 pl-14 pr-4 text-on-background placeholder:text-on-surface-variant/60 outline-none rounded-xl font-body-lg text-[16px] transition-shadow">
+                </div>
+                
+                <!-- Divider (visible on md+) -->
+                <div class="hidden md:block w-[1px] h-10 bg-outline-variant/30"></div>
+                
+                <!-- Custom Filter Dropdown -->
+                <div class="relative w-full md:w-56 group" id="custom-dropdown-container">
+                    <div id="filter-dropdown-trigger" class="w-full relative z-10 flex items-center bg-surface-container/50 hover:bg-surface-container focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 rounded-full py-3 pl-11 pr-10 text-on-background outline-none transition-all cursor-pointer font-body-md font-semibold select-none shadow-sm" tabindex="0">
+                        <span class="material-symbols-outlined absolute left-4 text-on-surface-variant/70 text-[20px] transition-colors duration-300 z-10">filter_list</span>
+                        <span id="filter-selected-text" class="truncate">All Drinks</span>
+                        <span id="filter-chevron" class="material-symbols-outlined absolute right-4 text-on-surface-variant/70 text-[20px] pointer-events-none transition-transform duration-300">expand_more</span>
+                    </div>
+                    
+                    <!-- Dropdown Options Menu -->
+                    <div id="filter-dropdown-menu" class="absolute top-[calc(100%+8px)] left-0 w-full bg-surface-container-lowest border border-outline-variant/30 rounded-2xl shadow-xl opacity-0 invisible transition-all duration-200 transform -translate-y-2 z-50 overflow-hidden pointer-events-none">
+                        <ul class="flex flex-col py-2" id="filter-options">
+                            <li data-value="all" class="px-5 py-2.5 hover:bg-primary/10 cursor-pointer font-body-md font-medium text-on-background transition-colors flex items-center justify-between group/item">
+                                All Items
+                                <span class="material-symbols-outlined text-[20px] text-primary opacity-100 transition-opacity">check</span>
+                            </li>
+                            <li data-value="beverages" class="px-5 py-2.5 hover:bg-primary/10 cursor-pointer font-body-md font-medium text-on-background transition-colors flex items-center justify-between group/item">
+                                Beverages
+                                <span class="material-symbols-outlined text-[20px] text-primary opacity-0 transition-opacity">check</span>
+                            </li>
+                            <li data-value="desserts" class="px-5 py-2.5 hover:bg-primary/10 cursor-pointer font-body-md font-medium text-on-background transition-colors flex items-center justify-between group/item">
+                                Desserts
+                                <span class="material-symbols-outlined text-[20px] text-primary opacity-0 transition-opacity">check</span>
+                            </li>
+                            <li data-value="chicken-meals" class="px-5 py-2.5 hover:bg-primary/10 cursor-pointer font-body-md font-medium text-on-background transition-colors flex items-center justify-between group/item">
+                                Chicken &amp; Meals
+                                <span class="material-symbols-outlined text-[20px] text-primary opacity-0 transition-opacity">check</span>
+                            </li>
+                            <li data-value="sides-snacks" class="px-5 py-2.5 hover:bg-primary/10 cursor-pointer font-body-md font-medium text-on-background transition-colors flex items-center justify-between group/item">
+                                Sides &amp; Snacks
+                                <span class="material-symbols-outlined text-[20px] text-primary opacity-0 transition-opacity">check</span>
+                            </li>
+                            <li data-value="burgers-sandwiches-wraps" class="px-5 py-2.5 hover:bg-primary/10 cursor-pointer font-body-md font-medium text-on-background transition-colors flex items-center justify-between group/item">
+                                Burgers, Sandwiches &amp; Wraps
+                                <span class="material-symbols-outlined text-[20px] text-primary opacity-0 transition-opacity">check</span>
+                            </li>
+                            <li data-value="mains" class="px-5 py-2.5 hover:bg-primary/10 cursor-pointer font-body-md font-medium text-on-background transition-colors flex items-center justify-between group/item">
+                                Mains
+                                <span class="material-symbols-outlined text-[20px] text-primary opacity-0 transition-opacity">check</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Hidden Select to maintain compatibility with script.js -->
+                    <select id="menu-filter" class="hidden">
+                        <option value="all" selected>All Items</option>
+                        <option value="beverages">Beverages</option>
+                        <option value="desserts">Desserts</option>
+                        <option value="chicken-meals">Chicken &amp; Meals</option>
+                        <option value="sides-snacks">Sides &amp; Snacks</option>
+                        <option value="burgers-sandwiches-wraps">Burgers, Sandwiches &amp; Wraps</option>
+                        <option value="mains">Mains</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Grid -->
+        <div id="menu-container" class="grid grid-cols-1 md:grid-cols-2 gap-[60px] md:gap-gutter">
+            <!-- Dynamic menu items will be injected here by script.js -->
+        </div>
+        <!-- Social & Review Section -->
+        <div class="mt-section-gap flex flex-col gap-8 max-w-md mx-auto">
+            <!-- Instagram QR -->
+            <section class="relative bg-surface-container-lowest bg-gradient-to-br from-transparent to-primary-container/10 border border-primary-container/40 rounded-2xl p-8 text-center flex flex-col items-center transition-all duration-300 hover:shadow-xl hover:shadow-primary-container/20 hover:border-primary-container/80 hover:-translate-y-1">
+                <h4 class="font-label-md text-label-md uppercase tracking-widest text-on-background mb-6">FOLLOW US ON INSTAGRAM</h4>
+                <div class="w-48 h-48 bg-primary-container/10 border-2 border-primary-container rounded-2xl flex items-center justify-center mb-6 shadow-inner overflow-hidden p-3">
+                    <img src="img/qr.png" alt="Instagram QR Code" class="w-full h-full object-contain mix-blend-multiply rounded-xl" />
+                </div>
+                <p class="text-on-surface-variant font-body-md">Scan the QR code to visit our Instagram page and stay updated with our latest news and special offers.</p>
+            </section>
+            <!-- Leave a Review CTA -->
+            <a class="block bg-primary-container hover:bg-[#acd600] transition-colors rounded-xl p-8 text-center flex flex-col items-center group no-underline" href="#">
+                <div class="flex gap-1 text-on-background mb-4">
+                    <span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+                </div>
+                <p class="font-label-md text-label-md uppercase tracking-widest text-on-background mb-2">LOVED YOUR COFFEE?</p>
+                <h4 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-background group-hover:scale-105 transition-transform">Leave a Review</h4>
+            </a>
+        </div>
+    </main>
+</div>
+
+<!-- ======================= -->
+<!-- ABOUT PAGE SECTION      -->
+<!-- ======================= -->
+<div id="page-about" class="page-section hidden">
+    <main class="max-w-container-max mx-auto px-margin-mobile md:px-gutter py-stack-lg flex flex-col gap-section-gap">
+        <!-- Header Section -->
+        <div class="relative text-center flex flex-col items-center justify-center">
+            <!-- Decorative background blur -->
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-primary-container/40 blur-[80px] rounded-full pointer-events-none"></div>
+            <!-- Logo with animation -->
+            <div class="relative z-10 transition-transform duration-700 hover:scale-105">
+                <img src="img/LOGO.png" alt="Warner &amp; Spencer Logo" class="h-64 md:h-80 object-contain drop-shadow-2xl" />
+            </div>
+        </div>
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-start">
+            <!-- Left Column: Our Story -->
+            <div class="md:col-span-7 flex flex-col gap-gutter">
+                <section class="relative bg-surface-container-lowest bg-gradient-to-br from-transparent to-primary-container/10 border border-primary-container/40 rounded-2xl p-6 md:p-10 transition-all duration-300 hover:shadow-xl hover:shadow-primary-container/20 hover:border-primary-container/80 hover:-translate-y-1">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center">
+                            <span class="material-symbols-outlined text-on-background" data-icon="storefront" style="font-variation-settings: 'FILL' 1;">storefront</span>
+                        </div>
+                        <h2 class="font-headline-md text-headline-md uppercase text-on-background">Our Story</h2>
+                    </div>
+                    <div class="space-y-4 text-secondary mb-8">
+                        <p class="font-body-lg text-body-lg text-on-background">
+                            Welcome to <span class="font-bold">Avil Pro Kazhakkoottam</span>, your destination for fresh avil milk, delicious snacks, and a relaxed café experience.
+                        </p>
+                        <p>
+                            We serve a variety of flavorful dishes, including our signature avil milk, momos, broasted chicken, and more, using fresh ingredients and quality preparation.
+                        </p>
+                        <p>
+                            Whether you are meeting friends, enjoying a quick bite, or spending a quiet evening, our friendly team and comfortable atmosphere make every visit enjoyable.
+                        </p>
+                    </div>
+                    <div class="bg-surface-container px-6 py-4 rounded-lg flex items-center gap-4 border-l-4 border-primary-container">
+                        <span class="material-symbols-outlined text-primary text-3xl" data-icon="restaurant" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+                        <div>
+                            <h3 class="font-label-md text-label-md text-on-background mb-1">Fresh &amp; Flavorful</h3>
+                            <p class="text-sm text-secondary">Quality ingredients, prepared with care</p>
+                        </div>
+                    </div>
+                </section>
+                <!-- Atmospheric Image Placeholder -->
+                <div class="hidden md:block w-full h-64 rounded-xl overflow-hidden border-4 border-surface-container-lowest shadow-lg relative group">
+                    <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A modern, high-contrast overhead shot of artisanal coffee preparation in a contemporary coffee lab." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+                    <div class="absolute inset-0 bg-primary-container mix-blend-overlay opacity-0 group-hover:opacity-20 transition-opacity duration-500"></div>
+                </div>
+            </div>
+            <!-- Right Column: Hours & Location Stack -->
+            <div class="md:col-span-5 flex flex-col gap-gutter">
+                <!-- Opening Hours -->
+                <section class="bg-surface-container-lowest border border-surface-variant rounded-xl p-6 md:p-8 shadow-[0_4px_20px_rgba(0,0,0,0.04)] relative overflow-hidden group">
+                    <div class="absolute -right-12 -top-12 w-32 h-32 bg-primary-container rounded-full opacity-10 group-hover:scale-150 transition-transform duration-700 ease-out"></div>
+                    <div class="flex items-center gap-4 mb-6 relative z-10">
+                        <div class="w-10 h-10 rounded-full bg-on-background flex items-center justify-center">
+                            <span class="material-symbols-outlined text-primary-container" data-icon="schedule">schedule</span>
+                        </div>
+                        <h2 class="font-headline-md text-headline-md uppercase text-on-background">Opening Hours</h2>
+                    </div>
+                    <ul class="space-y-4 relative z-10">
+                        <li class="flex justify-between items-center border-b border-surface-variant pb-2">
+                            <span class="text-on-background">Saturday – Thursday</span>
+                            <span class="font-price-tag text-price-tag text-primary">11:00 AM – 1:00 AM</span>
+                        </li>
+                        <li class="flex justify-between items-center pb-2">
+                            <span class="text-on-background">Friday</span>
+                            <span class="font-price-tag text-price-tag text-primary">2:00 PM – 1:00 AM</span>
+                        </li>
+                    </ul>
+                </section>
+                <!-- Store Location -->
+                <section class="bg-surface-container-lowest border border-surface-variant rounded-xl p-6 md:p-8 shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
+                    <div class="flex items-center gap-4 mb-6">
+                        <span class="material-symbols-outlined text-primary-container text-3xl" data-icon="location_on" style="font-variation-settings: 'FILL' 1;">location_on</span>
+                        <h2 class="font-headline-md text-headline-md uppercase text-on-background">Store Location</h2>
+                    </div>
+                    <div class="mb-6">
+                        <h3 class="font-label-md text-label-md text-on-background mb-2">Avil Pro Kazhakkoottam</h3>
+                        <p class="text-secondary mb-3">
+                            Kazhakootam - Karode Byp<br/>
+                            Thiruvananthapuram, Kerala 695582
+                        </p>
+                        <a href="https://maps.app.goo.gl/GjGSZTvcnLUui8WG8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-primary hover:text-primary-container transition-colors font-body-md font-bold">
+                            <span class="material-symbols-outlined text-[20px]">map</span>
+                            View on Map
+                        </a>
+                    </div>
+                    <div class="space-y-4 border-t border-surface-variant pt-6">
+                        <a class="flex items-center gap-4 group" href="tel:07511109988">
+                            <div class="w-10 h-10 rounded-full bg-surface-container-high group-hover:bg-primary-container transition-colors flex items-center justify-center">
+                                <span class="material-symbols-outlined text-on-background" data-icon="call">call</span>
+                            </div>
+                            <div>
+                                <div class="font-label-md text-label-md text-primary text-[10px] uppercase mb-1">Phone</div>
+                                <div class="text-on-background group-hover:text-primary transition-colors">07511109988</div>
+                            </div>
+                        </a>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Shared Component: Footer -->
+<footer class="bg-background dark:bg-on-background w-full flex flex-col items-center py-stack-lg px-margin-mobile text-center gap-stack-md border-t border-secondary-container mt-section-gap flat no shadows relative overflow-hidden">
+    <!-- Decorative Pattern line -->
+    <div class="absolute top-0 left-0 w-full h-2 flex justify-center opacity-20">
+        <div class="w-full max-w-4xl h-full" style="background-image: repeating-linear-gradient(90deg, #1b1c1c 0, #1b1c1c 20px, transparent 20px, transparent 40px);"></div>
+    </div>
+    <div class="flex flex-col items-center gap-2 py-4">
+        <span class="material-symbols-outlined text-primary text-[32px] mb-2" style="font-variation-settings: 'FILL' 1;">restaurant_menu</span>
+        <p class="font-label-md text-label-md uppercase tracking-wider text-secondary">
+            © 2026 AvilPro
+        </p>
+        <p class="text-[10px] uppercase tracking-widest text-secondary/60">Taste the Quality</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,363 @@
+{
+  "categories": [
+    {
+      "id": "beverages",
+      "name": "Beverages",
+      "subcategories": [
+        {
+          "name": "Normal Fruit Delight Avilmilk",
+          "icon": "icecream",
+          "items": [
+            { "name": "Avilpro Base", "price": 50 },
+            { "name": "Avilpro Brand", "price": 60 },
+            { "name": "Boost Avilmilk", "price": 80 },
+            { "name": "Horlick Avilmilk", "price": 80 },
+            { "name": "Mohabbath Avilmilk", "price": 90 }
+          ]
+        },
+        {
+          "name": "Diet Special Avilmilk",
+          "icon": "health_and_safety",
+          "items": [
+            { "name": "Diet Normal", "price": 90 },
+            { "name": "Diet King", "price": 170 },
+            { "name": "Diet Gold", "price": 180 },
+            { "name": "Avilpro Special Treat", "price": 200 }
+          ]
+        },
+        {
+          "name": "Dryfruit Blend Avilmilk",
+          "icon": "forest",
+          "items": [
+            { "name": "Dry Strawberry", "price": 150 },
+            { "name": "Mango Madness", "price": 150 },
+            { "name": "Dry Pineapple Sprite", "price": 160 },
+            { "name": "Dry Kiwi Smash", "price": 160 },
+            { "name": "Dry Fig Honey", "price": 180 }
+          ]
+        },
+        {
+          "name": "Real Discord Avilmilk",
+          "icon": "smart_toy",
+          "items": [
+            { "name": "Oreo", "price": 120 },
+            { "name": "Dark Fantasy", "price": 120 },
+            { "name": "Lotus Biscoff", "price": 150 }
+          ]
+        },
+        {
+          "name": "Kidbee Avilmilk",
+          "icon": "child_care",
+          "items": [
+            { "name": "Flying Team", "price": 80 },
+            { "name": "Silky Girl", "price": 80 },
+            { "name": "Milky Boy", "price": 80 }
+          ]
+        },
+        {
+          "name": "Dryfruit Blend",
+          "icon": "nutrition",
+          "items": [
+            { "name": "Cashew Splash", "price": 170 },
+            { "name": "Almond Wonder", "price": 180 },
+            { "name": "Pistachio Paradise", "price": 190 },
+            { "name": "Avilpro Special Blend", "price": 200 }
+          ]
+        },
+        {
+          "name": "Fresh Fruit Blend",
+          "icon": "blender",
+          "items": [
+            { "name": "Tender Malwa", "price": 180 },
+            { "name": "Apple Malwa", "price": 190 },
+            { "name": "Mango Malwa", "price": 190 },
+            { "name": "Special Avilmilk Malwa", "price": 200 }
+          ]
+        },
+        {
+          "name": "Fruit Lime Blend",
+          "icon": "local_bar",
+          "items": [
+            { "name": "Fresh Lime Juice", "price": 40 },
+            { "name": "Fresh Fruit Lime", "price": 50 },
+            { "name": "Honey Lime", "price": 60 }
+          ]
+        },
+        {
+          "name": "Premium Delight",
+          "icon": "workspace_premium",
+          "items": [
+            { "name": "Red Velvet Mousse", "price": 170 },
+            { "name": "Spanish Delight", "price": 170 },
+            { "name": "Malabar Fusion", "price": 180 },
+            { "name": "Kashmiri Avilmilk", "price": 200 }
+          ]
+        },
+        {
+          "name": "Mojitos",
+          "icon": "local_drink",
+          "items": [
+            { "name": "Strawberry", "price": 100 },
+            { "name": "Blueberry", "price": 100 },
+            { "name": "Green Apple", "price": 100 },
+            { "name": "Watermelon", "price": 100 },
+            { "name": "Passion Fruit", "price": 100 },
+            { "name": "Blue Ocean", "price": 100 }
+          ]
+        },
+        {
+          "name": "Bubble Tea",
+          "icon": "coffee",
+          "items": [
+            { "name": "Chocolate Boba", "price": 160 },
+            { "name": "Coffee Boba", "price": 180 },
+            { "name": "Matcha Boba", "price": 180 },
+            { "name": "Taro Boba", "price": 180 },
+            { "name": "Thai Boba", "price": 180 }
+          ]
+        },
+        {
+          "name": "Shake",
+          "icon": "blender",
+          "items": [
+            { "name": "Apple Shake", "price": 100 },
+            { "name": "Butterscotch Shake", "price": 90 },
+            { "name": "Chocolate Shake", "price": 80 },
+            { "name": "Guava Shake", "price": 80 },
+            { "name": "Kulfi Shake", "price": 120 },
+            { "name": "Mango Shake", "price": 80 },
+            { "name": "Oreo Shake", "price": 80 },
+            { "name": "Pineapple Shake", "price": 80 },
+            { "name": "Pista Shake", "price": 90 },
+            { "name": "Pomegranate Shake", "price": 120 },
+            { "name": "Sharja Shake", "price": 80 },
+            { "name": "Spanish Delight Shake", "price": 100 },
+            { "name": "Spanish Shake", "price": 100 },
+            { "name": "Tender Coconut Shake", "price": 100 },
+            { "name": "Vanilla Shake", "price": 80 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "desserts",
+      "name": "Desserts",
+      "subcategories": [
+        {
+          "name": "Falooda",
+          "icon": "icecream",
+          "items": [
+            { "name": "Normal Falooda", "price": 150 },
+            { "name": "Arabian Falooda", "price": 170 },
+            { "name": "Malabar Falooda", "price": 180 },
+            { "name": "Royal Falooda", "price": 190 },
+            { "name": "Avilpro Special Falooda", "price": 210 }
+          ]
+        },
+        {
+          "name": "Lebanese Dessert",
+          "icon": "cake",
+          "items": [
+            { "name": "Kunafa Pistachio (500 ml)", "price": 400 },
+            { "name": "Kunafa Pistachio (250 ml)", "price": 210 },
+            { "name": "Pistachio Chocolate (500 ml)", "price": 400 },
+            { "name": "Pistachio Chocolate (250 ml)", "price": 210 },
+            { "name": "Pistachio Lotus Biscoff (500 ml)", "price": 400 },
+            { "name": "Pistachio Lotus Biscoff (250 ml)", "price": 210 },
+            { "name": "Pistachio Nutella (500 ml)", "price": 400 },
+            { "name": "Pistachio Nutella (250 ml)", "price": 210 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chicken-meals",
+      "name": "Chicken & Meals",
+      "subcategories": [
+        {
+          "name": "Chicken Meals",
+          "icon": "set_meal",
+          "items": [
+            { "name": "Chicken Meal 1", "price": 199, "desc": "2 pcs Chicken, 1 Bun, 1 Dip, 200 ml Drink" },
+            { "name": "Chicken Meal 2", "price": 499, "desc": "4 pcs Chicken, 2 Buns, 2 Dips, French Fries, 300 ml Pepsi, Coleslaw" },
+            { "name": "Chicken Meal 3", "price": 899, "desc": "8 pcs Chicken, 3 Buns, 3 Dips, French Fries, 750 ml Pepsi, Coleslaw" },
+            { "name": "Chicken Meal 4", "price": 1199, "desc": "12 pcs Chicken, 4 Buns, 4 Dips, French Fries, 1.25 L Pepsi, Coleslaw" },
+            { "name": "Chicken Meal 5", "price": 1499, "desc": "15 pcs Chicken, 5 Buns, 5 Dips, French Fries (L+M), 2 L Pepsi, Coleslaw" }
+          ]
+        },
+        {
+          "name": "Strips Meals",
+          "icon": "restaurant",
+          "items": [
+            { "name": "3 pcs Strips", "price": 169 },
+            { "name": "4 pcs Strips", "price": 269 },
+            { "name": "9 pcs Strips", "price": 369 }
+          ]
+        },
+        {
+          "name": "Value Pack",
+          "icon": "redeem",
+          "items": [
+            { "name": "Super Saver 1", "price": 549, "desc": "15 pcs Chicken, 3 pcs Chicken, 4 pcs Strips, 8 pcs Wings" },
+            { "name": "Super Saver 2", "price": 1099, "desc": "30 pcs Chicken, 6 pcs Chicken, 8 pcs Strips, 16 pcs Wings" }
+          ]
+        },
+        {
+          "name": "Chicken Bucket",
+          "icon": "takeout_dining",
+          "items": [
+            { "name": "6 pcs Chicken", "price": 449 },
+            { "name": "9 pcs Chicken", "price": 649 },
+            { "name": "12 pcs Chicken", "price": 839 },
+            { "name": "15 pcs Chicken", "price": 999 }
+          ]
+        },
+        {
+          "name": "Wings Meals",
+          "icon": "restaurant",
+          "items": [
+            { "name": "3 pcs Wings", "price": 89 },
+            { "name": "6 pcs Wings", "price": 189 },
+            { "name": "9 pcs Wings", "price": 269 }
+          ]
+        },
+        {
+          "name": "ChickPop",
+          "icon": "fastfood",
+          "items": [
+            { "name": "ChickPop Medium", "price": 159 },
+            { "name": "ChickPop Large", "price": 219 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sides-snacks",
+      "name": "Sides & Snacks",
+      "subcategories": [
+        {
+          "name": "French Fries",
+          "icon": "fastfood",
+          "items": [
+            { "name": "French Fries Medium", "price": 89 },
+            { "name": "French Fries Large", "price": 119 }
+          ]
+        },
+        {
+          "name": "Tacos",
+          "icon": "kebab_dining",
+          "items": [
+            { "name": "Veggie Taco", "price": 89 },
+            { "name": "Chicken Taco", "price": 119 }
+          ]
+        },
+        {
+          "name": "Loaded Fries",
+          "icon": "local_pizza",
+          "items": [
+            { "name": "Cheesy Fries", "price": 259 },
+            { "name": "Chicken Fries", "price": 249 },
+            { "name": "Mexican Fries", "price": 269 },
+            { "name": "AvilPro Special Fries", "price": 289 }
+          ]
+        },
+        {
+          "name": "Add Ons",
+          "icon": "add_circle",
+          "items": [
+            { "name": "Bun", "price": 12 },
+            { "name": "Dip", "price": 20 },
+            { "name": "Coleslaw", "price": 40 },
+            { "name": "Sliced Cheese", "price": 25 },
+            { "name": "Choice Piece Chicken", "price": 110 }
+          ]
+        },
+        {
+          "name": "Fried and Steamed Momos",
+          "icon": "set_meal",
+          "items": [
+            { "name": "Chicken Fried Momos", "price": 110 },
+            { "name": "Chicken Peri Peri Momos", "price": 120 },
+            { "name": "Chicken Dynamic Momos", "price": 120 },
+            { "name": "Veg Fried Momos", "price": 99 },
+            { "name": "Veg Peri Peri Fried Momos", "price": 110 },
+            { "name": "Veg Dynamic Momos", "price": 110 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "burgers-sandwiches-wraps",
+      "name": "Burgers, Sandwiches & Wraps",
+      "subcategories": [
+        {
+          "name": "Wraps",
+          "icon": "kebab_dining",
+          "items": [
+            { "name": "Veggie Wrap", "price": 149 },
+            { "name": "Cheesy Wrap", "price": 189 },
+            { "name": "Chicken Wrap", "price": 189 },
+            { "name": "Supreme Wrap", "price": 199 }
+          ]
+        },
+        {
+          "name": "Burgers",
+          "icon": "lunch_dining",
+          "items": [
+            { "name": "Chicken Patty Burger", "price": 139 },
+            { "name": "Veg Burger", "price": 99 },
+            { "name": "Royal Burger", "price": 189 },
+            { "name": "Tandoori Burger", "price": 199 },
+            { "name": "Supreme Burger", "price": 199 },
+            { "name": "Zinger Burger", "price": 199 },
+            { "name": "AvilPro Special Burger", "price": 219 }
+          ]
+        },
+        {
+          "name": "Sandwiches",
+          "icon": "breakfast_dining",
+          "items": [
+            { "name": "Veg Sandwich", "price": 149 },
+            { "name": "Chicken Sandwich", "price": 199 },
+            { "name": "Zinger Sandwich", "price": 229 },
+            { "name": "AvilPro Special Sandwich", "price": 249 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mains",
+      "name": "Mains",
+      "subcategories": [
+        {
+          "name": "Noodles",
+          "icon": "ramen_dining",
+          "items": [
+            { "name": "Chicken Noodles", "price": 199 },
+            { "name": "Egg & Chicken Noodles", "price": 229 },
+            { "name": "Egg Noodles", "price": 179 },
+            { "name": "Mix Veg Noodles", "price": 159 }
+          ]
+        },
+        {
+          "name": "Biriyani",
+          "icon": "rice_bowl",
+          "items": [
+            { "name": "Hyderabadi Chicken Biriyani", "price": 180 }
+          ]
+        },
+        {
+          "name": "Pasta",
+          "icon": "ramen_dining",
+          "items": [
+            { "name": "Chicken Pasta", "price": 219 },
+            { "name": "Crispy Chicken Pasta", "price": 229 },
+            { "name": "Marinara Chicken Pasta", "price": 199 },
+            { "name": "Marinara Veg Pasta", "price": 179 },
+            { "name": "Cheesy Veg Pasta", "price": 189 }
+          ]
+        }
+      ]
+    }
+  ]
+}
